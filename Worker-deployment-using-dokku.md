@@ -8,6 +8,30 @@
 3. Add the dokku remote so you can deploy with `git push`
  
   ```
-    $ git remote add dokku-prod
-    #                [choose the name you want]
+    $ git remote add dokku-prod dokku@ip-of-server:start
+    #                ^                             ^
+    #                choose the name you want      App name
   ```
+
+4. Create the app in the sever
+  ```
+    $ git push dokku-prod master
+    # or if you want to deploy a branch different from master
+    $ git push dokku-prod other-branch:master
+  ```
+
+5. configurations for the evaluators that use docker
+
+  ```
+    # Log in to the dokku server
+    $ ssh root@ip-of-server
+    # Allow access to docker socket and docker binary
+    $ chmod 777 /var/run/docker.sock
+    $ chmod 777 /usr/bin/docker 
+    # Create folder used by evaluators
+    $ mkdir -p /app/tmp/ukku
+    # Docker options to mount docker socket, docker binary and folder used by evaluators as volumes
+    $ dokku docker-options:add start run,deploy "-v /var/run/docker.sock:/var/run/docker.sock -v /usr/bin/docker:/bin/docker -v /app/tmp/ukku:/app/tmp/ukku"
+  ```
+
+6. Setup ENV vars with `dokku config:add VAR=VAL`
