@@ -20,7 +20,7 @@
     $ git push dokku-prod other-branch:master
   ```
 
-5. configurations for the evaluators that use docker
+5. Configurations for the evaluators that use docker
 
   ```
     # Log in to the dokku server
@@ -35,3 +35,11 @@
   ```
 
 6. Setup ENV vars with `dokku config:add VAR=VAL`
+
+7. Additionally setup the following ENV vars:
+  ```
+    $ ssh root@ip-of-server
+    $ dokku config:add start SIDEKIQ_MONITOR=true \
+      SIDEKIQ_MONITOR_USERNAME=the_username_you_want \
+      SIDEKIQ_MONITOR_PASSWORD=some_secure_password
+  ```
