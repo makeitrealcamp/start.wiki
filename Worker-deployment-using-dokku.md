@@ -15,9 +15,11 @@
 
 4. Create the app in the sever
   ```
-    $ git push dokku-prod master
-    # or if you want to deploy a branch different from master
-    $ git push dokku-prod other-branch:master
+    # Log in to the dokku server
+    $ ssh root@ip-of-server
+    $ dokku apps:create start
+    #                   ^
+    #                   Name of the app
   ```
 
 5. Configurations for the evaluators that use docker
@@ -42,4 +44,5 @@
     $ dokku config:add start SIDEKIQ_MONITOR=true \
       SIDEKIQ_MONITOR_USERNAME=the_username_you_want \
       SIDEKIQ_MONITOR_PASSWORD=some_secure_password
+      SIDEKIQ_CONCURRENCY=2 # The number of concurrent workers you want
   ```
