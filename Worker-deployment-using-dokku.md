@@ -46,3 +46,16 @@
       SIDEKIQ_MONITOR_PASSWORD=some_secure_password
       SIDEKIQ_CONCURRENCY=2 # The number of concurrent workers you want
   ```
+8. Deploy the application
+  ```
+    $ git push dokku-prod master
+  ```
+
+9. Check the sidekiq monitor web app
+
+  ```
+    $ ssh root@ip-of-server
+    $ dokku urls start
+  ```
+  This command will show you an IP and a port. Copy and paste it and append `/sidekiq`.
+  For example: `123.34.234.234:1324/sidekiq`. And use SIDEKIQ_MONITOR_USERNAME and    SIDEKIQ_MONITOR_PASSWORD to get access.
