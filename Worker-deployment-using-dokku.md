@@ -46,6 +46,12 @@
       SIDEKIQ_MONITOR_PASSWORD=some_secure_password \
       SIDEKIQ_CONCURRENCY=2 # The number of concurrent workers you want
   ```
+8. Scale the worker
+  ```
+    $ ssh root@ip-of-server
+    $ dokku ps:scale start worker=1
+  `
+``
 8. Deploy the application
   ```
     $ git push dokku-prod master
