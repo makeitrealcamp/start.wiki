@@ -43,7 +43,7 @@
     $ ssh root@ip-of-server
     $ dokku config:add start SIDEKIQ_MONITOR=true \
       SIDEKIQ_MONITOR_USERNAME=the_username_you_want \
-      SIDEKIQ_MONITOR_PASSWORD=some_secure_password
+      SIDEKIQ_MONITOR_PASSWORD=some_secure_password \
       SIDEKIQ_CONCURRENCY=2 # The number of concurrent workers you want
   ```
 8. Deploy the application
