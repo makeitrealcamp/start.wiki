@@ -50,8 +50,8 @@
   ```
     $ ssh root@ip-of-server
     $ dokku ps:scale start worker=1
-  `
-``
+  ```
+
 8. Deploy the application
   ```
     $ git push dokku-prod master
@@ -65,3 +65,12 @@
   ```
   This command will show you an IP and a port. Copy and paste it and append `/sidekiq`.
   For example: `123.34.234.234:1324/sidekiq`. And use `SIDEKIQ_MONITOR_USERNAME` and    `SIDEKIQ_MONITOR_PASSWORD` to get access.
+
+
+## Problems
+
+Sometimes the docker socket is recreated and the file permission has to be reassigned by executing `chmod 777 /var/run/docker.sock`. Since this is an unpredictable behaviour that makes the evaluators crach, there's a cronjob that executes `chmod 777 /var/run/docker.sock` every minute. You can edit it by running `crontab -e`:
+
+```
+*/1 * * * * chmod 777 /var/run/docker.sock
+```
