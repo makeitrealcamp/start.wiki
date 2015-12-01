@@ -69,7 +69,7 @@
 
 ## Problems
 
-Sometimes the docker socket is recreated and the file permission has to be reassigned by executing `chmod 777 /var/run/docker.sock`. Since this is an unpredictable behaviour that makes the evaluators crach, there's a cronjob that executes `chmod 777 /var/run/docker.sock` every minute. You can edit it by running `crontab -e`:
+Sometimes the docker socket is recreated and the file permission has to be reassigned by executing `chmod 777 /var/run/docker.sock`. Since it is an unpredictable behaviour that makes the evaluators crach, there's a cronjob that executes `chmod 777 /var/run/docker.sock` every minute. You can edit it by running `crontab -e`:
 
 ```
 */1 * * * * chmod 777 /var/run/docker.sock
