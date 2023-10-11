@@ -40,6 +40,11 @@
     $ mkdir -p /app/tmp/ukku
     # Docker options to mount docker socket, docker binary and folder used by evaluators as volumes
     $ dokku docker-options:add start run,deploy "-v /var/run/docker.sock:/var/run/docker.sock -v /usr/bin/docker:/bin/docker -v /app/tmp/ukku:/app/tmp/ukku"
+    # Add swap space 
+    $ sudo fallocate -l 2048m /mnt/swap_file.swap
+    $ sudo chmod 600 /mnt/swap_file.swap
+    $ sudo mkswap /mnt/swap_file.swap
+    $ sudo swapon /mnt/swap_file.swap
   ```
 
 6. Setup ENV vars with `dokku config:add VAR=VAL`
